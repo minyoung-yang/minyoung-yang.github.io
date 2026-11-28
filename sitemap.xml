@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://minyoung-yang.github.io/</loc>
-<lastmod>2026-11-13T03:38:19.357Z</lastmod>
+<lastmod>2026-11-28T15:35:03.502Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>1</priority>
 </url>
 <url>
 <loc>https://minyoung-yang.github.io/posts</loc>
-<lastmod>2026-11-13T03:38:19.357Z</lastmod>
+<lastmod>2026-11-28T15:35:03.502Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -17,6 +17,12 @@
 <lastmod>2025-08-03T00:00:00.000Z</lastmod>
 <changefreq>yearly</changefreq>
 <priority>0.5</priority>
+</url>
+<url>
+<loc>https://minyoung-yang.github.io/posts/arches-national-park</loc>
+<lastmod>2026-11-29T00:31:00.000Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.9</priority>
 </url>
 <url>
 <loc>https://minyoung-yang.github.io/posts/black-canyon-of-the-gunnison-national-park</loc>
