@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>재이네 · 민영네 하와이 여행</title><style>
+*{box-sizing:border-box}body{margin:0;color:#183f43;background:#f6f9f7;font:16px/1.65 system-ui,sans-serif}header{background:linear-gradient(115deg,#093f49,#08746f 70%,#559d86);color:white;padding:38px max(6vw,20px) 32px}header small{letter-spacing:.12em;color:#d5eee5}h1{font:clamp(42px,6vw,76px)/1.12 Georgia,serif;margin:12px 0}header p{margin:0}main{max-width:1080px;margin:auto;padding:22px 18px 60px}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{border:1px solid #b7ccc5;border-radius:9px;padding:8px 12px;text-decoration:none;color:inherit;background:white;text-align:center}nav a[aria-current]{background:#134e50;color:white}a:focus-visible{outline:3px solid #e48721}#place{color:#46756c;margin:30px 0 0}h2{font-size:clamp(24px,4vw,36px);margin:3px 0 16px;line-height:1.4}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}section{border:1px solid #cdded8;border-radius:14px;background:white;padding:16px 20px;align-self:start}section.shared{grid-column:1/-1}h3{margin:0 0 10px;color:#125e59}dl{margin:0}dl div{display:grid;grid-template-columns:54px 1fr;padding:10px 0;border-top:1px solid #e4ece7;gap:8px}dt{font-size:14px;color:#446660;font-variant-numeric:tabular-nums}dd{margin:0}article p{color:#536d69}section p{margin:0} @media(max-width:550px){header{padding-top:24px}nav{display:grid;grid-template-columns:repeat(5,1fr)}nav a{padding:6px 1px;font-size:14px}}
+
+main{max-width:880px}nav{display:block;padding:14px clamp(8px,2vw,20px);background:white;border:1px solid #d1e1da;border-radius:16px}.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.week{margin-bottom:6px;color:#506962;font-size:.875rem}.grid a{border:0;border-radius:8px;padding:9px 0;background:#edf5f0;font-weight:600}.grid a.off{background:#f6f7f6;color:#65716d;font-weight:400}.grid a[aria-current]{background:#134e50;color:white}dl div{padding:13px 0}header small{font-size:.9rem}
+.reservations{background:#eff6f2}.reservations a{color:#125e59;font-weight:650}.reservations div+div{margin-top:14px}.reservations p{margin-top:4px}.reservations .price{display:inline-block;margin-inline-start:.75rem;color:#114f44;background:#daeae3;border-radius:6px;padding:.1em .55em}</style><header><small>2027. 01. 27 — 02. 05</small><h1>Hawaiʻi</h1><p>재이네 · 민영네의 하와이 여행</p></header><main><nav aria-label="2027년 1월 24일부터 2월 6일까지 날짜 선택"><div class="week" aria-hidden="true"></div><div class="grid"></div></nav><article aria-live="polite"><p id="place"></p><h2></h2><div class="cards"></div></article></main><script>
+const both='두 가족 함께', j='재이네', m='민영네';
+const days=[
+ ['오아후','와이키키에 도착하는 날',[[both,'인천에서 호놀룰루로 이동','입국·렌터카 인수와 힐튼 체크인. 포트 드루시 해변에서 일몰을 보고 장보기.']]],
+ ['오아후','수영장과 다이아몬드 헤드',[[j,'힐튼 파라다이스 풀에서 물놀이.','미정'],[m,'다이아몬드 헤드 트레킹과 방문자센터.','미정']]],
+ ['오아후','터틀 캐니언과 진주만',[[both,'와이키키에서 바다거북 스노클링.','진주만 방문자센터와 USS 애리조나 기념관 보트 투어.']]],
+ ['오아후 · 빅아일랜드','파인애플 기차와 마우나케아의 별',[[j,'돌 플랜테이션 파인애플 기차.','미정'],[m,'호놀룰루에서 힐로로 비행.','렌터카로 장을 보고 힐로 파머스 마켓에서 점심. 레인보우 폭포와 보일링 팟츠를 거쳐 마우나케아 방문자센터에서 일몰·별 관측.']]],
+ ['오아후 · 빅아일랜드','쿠알로아 랜치와 화산 국립공원',[[j,'쿠알로아 랜치 방문.','미정'],[m,'킬라우에아 이키 분화구 트레킹과 나후쿠 용암동굴.','체인 오브 크레이터스 로드 해안 드라이브. 킬라우에아 전망대와 방문자센터를 거쳐 힐로로 복귀.']]],
+ ['오아후 · 마우이','와이키키의 동물들과 할레아칼라',[[j,'호놀룰루 동물원 관람.','카피올라니 공원과 와이키키 아쿠아리움.'],[m,'힐로에서 카훌루이로 비행 후 아침 식사·렌터카 인수.','월마트에서 장을 보고 할레아칼라로 이동. 레드힐, 방문자센터와 파 카오아오 전망대 관람.']]],
+ ['마우이 · 오아후','호놀룰루 공항에서 다시 만나는 날',[[j,'오아후 개별 일정 미정.',null],[m,'케알리아 보드워크 산책과 방문자센터. 주유 후 렌터카 반납.','카훌루이에서 호놀룰루로 비행.'],[both,null,'호놀룰루 공항에서 두 가족이 합류한 뒤 알라모아나 센터에서 쇼핑과 저녁 식사.']]],
+ ['오아후','하나우마 베이와 동쪽 해안',[[both,'하나우마 베이에서 스노클링과 해변 휴식.','할로나 블로홀과 마카푸우 전망대를 거쳐 카일루아에서 점심·쇼핑·카페.']]],
+ ['오아후','와이켈레 아울렛 쇼핑',[[both,'미정','와이켈레 프리미엄 아울렛에서 쇼핑. 숙소로 돌아와 저녁 식사와 귀국 짐 정리.']]],
+ ['오아후 · 인천','귀국 준비와 출국',[[both,'짐 정리·체크아웃 후 렌터카 반납과 출국 준비.','호놀룰루에서 인천행 항공편 탑승.']]]
+];
+const bookings={
+ diamond:['다이아몬드 헤드','1/28 방문 · 30일 전인 12/29부터 민영네 입장 인원과 차량 주차 시간대를 선택하세요.','https://gostateparks.hawaii.gov/diamondhead'],
+ turtle:['홀로카이 거북이 스노클링','1/29 오전 투어 · 출발 전 원하는 날짜와 오전 회차, 성인 4명과 어린이 1명을 선택하세요.','https://www.sailholokai.com/adventures-cruises/turtle-canyon-snorkel-waikiki/'],
+ pearl:['USS 애리조나 기념관','1/29 방문 · 8주 전인 12/4부터 잔여석 확인. 매진 시 1/28 오후 3시 추가 배정분을 확인하세요. Recreation.gov 로그인 후 어린이 포함 5명으로 예약하세요.','https://www.recreation.gov/ticket/233338/ticket/16'],
+ dole:['돌 플랜테이션 파인애플 기차','1/30 방문 · 현장 구매 가능. 미리 구매하려면 공식 페이지에서 기차 단독 승차권과 인원을 선택하세요.','https://www.doleplantation.com/pineapple-express-train-tour/'],
+ ranch:['쿠알로아 랜치','1/31 방문 · 출발 전 희망 투어를 정하고 날짜·회차·성인 2명과 어린이 1명을 선택하세요. 사전 예약 권장.','https://www.kualoa.com/tours-and-activities'],
+ bay:['하나우마 베이','2/3 방문 · 2/1 오전 7시에 예약 오픈. 입장 시간과 성인 4명·어린이 1명을 선택하고 결제하세요.','https://pros.hnl.info/hanauma-bay']
+};
+const prices={"diamond":["민영네 $20","성인 $5 · 4세 이상 어린이 $5 · 3세 이하 무료","주차 차량당 $10 · 성인 2명과 차량 1대 기준, 결제 수수료 별도"],"turtle":["두 가족 $425부터","2027년 성인·4세 이상 어린이 각 $85 · 0~3세 무료","성인 4명 + 어린이 1명 · 도보 이동 기준 주차 $0. 차량 이용 시 제휴 주차 4시간 $15. 온라인 예약 수수료 6% 별도"],"pearl":["두 가족 $12","성인·어린이 입장 무료 · 보트 사전예약 수수료 1인 $1","5명 예약 $5 + 차량 1대 주차 $7/일"],"dole":["재이네 $42.85","기차 성인 $15 · 어린이(4~12세) $12.85","성인 2명 + 어린이 1명 기준 표시가 · 농장 입장과 주차 무료"],"ranch":["재이네 약 $167.38","무비 사이트 투어 예시 · 성인 $59.95 · 어린이(3~12세) $39.95","성인 2명 + 어린이 1명 $159.85 + 세금 4.712% · 현장 주차 무료. 선택한 투어에 따라 달라요."],"bay":["두 가족 약 $105.35","비거주자 13세 이상 $25 · 12세 이하 무료","성인 4명 $100 + 온라인 수수료 $2.35 + 차량 1대 주차 $3 · 장비 대여 별도"]};
+const bookingDays={2:['diamond'],3:['turtle','pearl'],4:['dole'],5:['ranch'],8:['bay']};
+const weekdays=[...'일월화수목금토'];
+const calendar=Array.from({length:14},(_,i)=>({month:i<8?1:2,date:i<8?24+i:i-7,day:i-2}));
+function key(i){const d=calendar[i];return d.day>=1&&d.day<=10?'day-'+d.day:'date-'+d.month+'-'+d.date}
+function element(tag,value){const e=document.createElement(tag);if(value)e.textContent=value;return e}
+const week=document.querySelector('.week'),grid=document.querySelector('.grid');
+weekdays.forEach(w=>week.append(element('span',w)));
+calendar.forEach((d,i)=>{const a=element('a',d.month+'/'+d.date);a.href='#'+key(i);a.setAttribute('aria-label',d.month+'월 '+d.date+'일 '+weekdays[i%7]+'요일');if(!days[d.day-1])a.className='off';grid.append(a)});
+function show(){
+ let i=calendar.findIndex((_,n)=>key(n)===location.hash.slice(1));if(i<0)i=3;
+ const d=calendar[i],entry=days[d.day-1];
+ Array.from(grid.children).forEach((a,n)=>{if(n===i)a.setAttribute('aria-current','date');else a.removeAttribute('aria-current')});
+ document.querySelector('#place').textContent=d.month+'월 '+d.date+'일 '+weekdays[i%7]+'요일'+(entry?' · '+d.day+'일차 · '+entry[0]:'');
+ document.querySelector('h2').textContent=entry?entry[1]:'등록된 여행 일정이 없어요';
+ const cards=document.querySelector('.cards');cards.replaceChildren();if(!entry)return;
+ for(const [group,am,pm] of entry[2]){
+  const section=element('section');if(group===both)section.className='shared';section.append(element('h3',group));
+  const list=element('dl');for(const [period,activity] of [['오전',am],['오후',pm]]){if(!activity)continue;const row=element('div');row.append(element('dt',period),element('dd',activity));list.append(row)}
+  section.append(list);cards.append(section)
+ }
+ const ids=bookingDays[d.day];
+ if(ids){
+  const box=element('section');box.className='shared reservations';
+  box.append(element('h3','예약 안내 · 하와이 현지 시각'));
+  for(const id of ids){
+   const [name,note,url]=bookings[id],item=element('div'),link=element('a',name+' 예약 페이지');
+   link.href=url;link.target='_blank';link.rel='noopener noreferrer';const [total,rate,parking]=prices[id]; const amount=element('strong',total);amount.className='price';item.append(link,amount,element('p',rate),element('p',parking),element('p',note));box.append(item)
+  }
+  cards.append(box)
+ }
+}
+window.addEventListener('hashchange',show);show();
+</script></html>
