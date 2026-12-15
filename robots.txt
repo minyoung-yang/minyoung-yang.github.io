@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://minyoung-yang.github.io/sitemap.xml
+Sitemap: https://gabriel-yang.my/sitemap.xml
