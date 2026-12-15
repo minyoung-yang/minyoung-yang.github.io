@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `https://minyoung-yang.github.io/sitemap.xml`,
+    sitemap: `https://gabriel-yang.my/sitemap.xml`,
   };
 }
