@@ -1,7 +1,7 @@
 import { blogPosts } from "../src/data/posts";
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://minyoung-yang.github.io/";
+const BASE_URL = "https://gabriel-yang.my/";
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
