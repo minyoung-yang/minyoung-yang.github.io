@@ -1,5 +1,6 @@
 "use client";
 import "./globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 export default function RootLayout({
   children,
@@ -20,6 +21,7 @@ export default function RootLayout({
         />
       </head>
       <body>{children}</body>
+      <GoogleAnalytics gaId="G-DGD2WB0T56" />
     </html>
   );
 }
