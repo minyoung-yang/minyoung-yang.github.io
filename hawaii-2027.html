@@ -2,43 +2,505 @@
 *{box-sizing:border-box}body{margin:0;color:#183f43;background:#f6f9f7;font:16px/1.65 system-ui,sans-serif}header{background:linear-gradient(115deg,#093f49,#08746f 70%,#559d86);color:white;padding:38px max(6vw,20px) 32px}header small{letter-spacing:.12em;color:#d5eee5}h1{font:clamp(42px,6vw,76px)/1.12 Georgia,serif;margin:12px 0}header p{margin:0}main{max-width:1080px;margin:auto;padding:22px 18px 60px}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{border:1px solid #b7ccc5;border-radius:9px;padding:8px 12px;text-decoration:none;color:inherit;background:white;text-align:center}nav a[aria-current]{background:#134e50;color:white}a:focus-visible{outline:3px solid #e48721}#place{color:#46756c;margin:30px 0 0}h2{font-size:clamp(24px,4vw,36px);margin:3px 0 16px;line-height:1.4}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}section{border:1px solid #cdded8;border-radius:14px;background:white;padding:16px 20px;align-self:start}section.shared{grid-column:1/-1}h3{margin:0 0 10px;color:#125e59}dl{margin:0}dl div{display:grid;grid-template-columns:54px 1fr;padding:10px 0;border-top:1px solid #e4ece7;gap:8px}dt{font-size:14px;color:#446660;font-variant-numeric:tabular-nums}dd{margin:0}article p{color:#536d69}section p{margin:0} @media(max-width:550px){header{padding-top:24px}nav{display:grid;grid-template-columns:repeat(5,1fr)}nav a{padding:6px 1px;font-size:14px}}
 
 main{max-width:880px}nav{display:block;padding:14px clamp(8px,2vw,20px);background:white;border:1px solid #d1e1da;border-radius:16px}.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.week{margin-bottom:6px;color:#506962;font-size:.875rem}.grid a{border:0;border-radius:8px;padding:9px 0;background:#edf5f0;font-weight:600}.grid a.off{background:#f6f7f6;color:#65716d;font-weight:400}.grid a[aria-current]{background:#134e50;color:white}dl div{padding:13px 0}header small{font-size:.9rem}
-.reservations{background:#eff6f2}.reservations a{color:#125e59;font-weight:650}.reservations div+div{margin-top:14px}.reservations p{margin-top:4px}.reservations .price{display:inline-block;margin-inline-start:.75rem;color:#114f44;background:#daeae3;border-radius:6px;padding:.1em .55em}.views{display:flex;gap:8px;margin-bottom:18px}.views a{padding:6px 14px}.poolmap{position:relative;height:350px;border-radius:16px;background:linear-gradient(165deg,#edf0df 63%,#f5e9c7 78%,#bce0e1 79%)}.poolmap button{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#17494a;border:1px solid #7caaa1;padding:7px 9px;border-radius:14px;cursor:pointer}.poolmap button[aria-pressed=true]{background:#155951;color:white}.ocean{position:absolute;bottom:3%;right:12%;color:#335f70}.poolinfo{margin-top:12px}.poolinfo p{margin:6px 0}.poolmap{height:clamp(400px,65vw,520px);background:linear-gradient(35deg,#a7dbe1 0 26%,#f2dfb9 26% 31%,#e5eee3 31% 100%)}.poolmap button{z-index:1;white-space:nowrap;font-size:clamp(11px,2vw,14px)}.north{position:absolute;top:4%;left:4%;color:#214942}.tower{position:absolute;transform:translate(-50%,-50%);font-size:clamp(10px,1.6vw,12px);white-space:nowrap;color:#48524f}.tower:before{content:"";display:inline-block;width:12px;height:8px;border:1px solid #87928b;background:#b7c1b9;transform:rotate(24deg);margin-right:3px}.ocean{right:auto;left:5%;bottom:6%}.views{flex-wrap:wrap}.task{border-top:1px solid #d4dfd9;padding:12px 0}.task label{display:flex;align-items:center;gap:8px;cursor:pointer}.task input{width:20px;height:20px;accent-color:#155951}.task input:checked+strong{text-decoration:line-through;color:#526b62}.task p{margin:5px 0}.task a{color:#125e59}</style><header><small>2027. 01. 27 — 02. 05</small><h1>Hawaiʻi</h1><p>재이네 · 민영네의 하와이 여행</p></header><main><nav class="views" aria-label="여행 메뉴"><a id="triplink" href="#day-1">일정표</a><a id="poollink" href="#pools">수영장 지도</a><a id="checklink" href="#checklist">예약 체크리스트</a></nav><div id="trip"><nav aria-label="2027년 1월 24일부터 2월 6일까지 날짜 선택"><div class="week" aria-hidden="true"></div><div class="grid"></div></nav><article aria-live="polite"><p id="place"></p><h2></h2><div class="cards"></div></article></div><div id="pools" hidden><h2>힐튼 수영장 지도</h2><p>북쪽이 위인 단지 약도입니다. 작은 회색 건물 표시는 위치를 찾는 기준점입니다. 장소를 누르면 장점과 이용 조건이 열립니다.</p><div class="poolmap"><b class="north">↑ N 북</b><span class="tower" style="left:27%;top:16%">그랜드 와이키키안</span><span class="tower" style="left:32%;top:36%">라군 타워</span><span class="tower" style="left:27%;top:55%">레인보우 타워</span><span class="tower" style="left:61%;top:9%">칼리아 타워</span><span class="tower" style="left:83%;top:34%">그랜드 아일랜더</span><span class="tower" style="left:66%;top:44%">타파 타워</span><span class="tower" style="left:62%;top:69%">알리이 타워</span><button type="button" data-pool="0" aria-pressed="false" style="left:61%;top:16%">칼리아 풀</button><button type="button" data-pool="1" aria-pressed="false" style="left:83%;top:41%">그랜드 아일랜더 풀</button><button type="button" data-pool="2" aria-pressed="false" style="left:72%;top:53%">타파 풀</button><button type="button" data-pool="3" aria-pressed="false" style="left:20%;top:31%">파라다이스 풀</button><button type="button" data-pool="4" aria-pressed="false" style="left:41%;top:68%">슈퍼 풀</button><button type="button" data-pool="5" aria-pressed="false" style="left:65%;top:76%">알리이 풀</button><button type="button" data-pool="6" aria-pressed="false" style="left:12%;top:57%">카하나모쿠 라군</button><span class="ocean">와이키키 해변 · 태평양</span></div><div aria-live="polite"><section class="poolinfo" hidden><h3>칼리아 풀</h3><p>칼리아 타워 4층</p><p><b>장점</b> · 성인끼리 휴식하기 좋은 공간.</p><p><b>고려할 점</b> · 만 18세 이상으로 아이와 함께 이용할 수 없어요.</p></section><section class="poolinfo" hidden><h3>그랜드 아일랜더 풀</h3><p>우리 숙소 3층</p><p><b>장점</b> · 객실에서 바로 내려와 짧게 수영하기 편해요.</p><p><b>고려할 점</b> · 길쭉한 랩풀이라 슬라이드 놀이에는 어울리지 않아요.</p></section><section class="poolinfo" hidden><h3>타파 풀</h3><p>타파·다이아몬드 헤드 타워 사이</p><p><b>장점</b> · 숙소 근처에서 가볍게 물놀이하기 좋아요.</p><p><b>고려할 점</b> · 슬라이드를 타려면 파라다이스 풀로 이동해야 해요.</p></section><section class="poolinfo" hidden><h3>파라다이스 풀</h3><p>라군 타워 옆</p><p><b>장점</b> · 폭포와 슬라이드가 있어 재이네 오전 물놀이에 추천해요.</p><p><b>고려할 점</b> · 숙소에서 단지를 가로질러야 하고 슬라이드 운영 시간은 풀과 달라요.</p></section><section class="poolinfo" hidden><h3>슈퍼 풀</h3><p>레인보우 타워 앞 해변 쪽</p><p><b>장점</b> · 넓은 풀과 옆 어린이 물놀이 공간을 함께 이용하기 좋아요.</p><p><b>고려할 점</b> · 객실에서 해변 쪽까지 걸어야 해요.</p></section><section class="poolinfo" hidden><h3>알리이 풀</h3><p>알리이 타워</p><p><b>장점</b> · 작고 한적하게 쉬도록 마련된 전용 풀.</p><p><b>고려할 점</b> · 알리이 투숙객 전용이라 우리 숙소 투숙객은 이용할 수 없어요.</p></section><section class="poolinfo" hidden><h3>카하나모쿠 라군</h3><p>단지 서쪽 해변</p><p><b>장점</b> · 잔잔한 바닷가에서 모래놀이와 물놀이를 이어가기 좋아요.</p><p><b>고려할 점</b> · 바닷물이 담긴 라군이며 수상 기구 대여에는 별도 비용이 들어요.</p></section></div><p><a href="https://hiltonhawaiianvillage.com/resort-map/">리조트 공식 지도</a> · <a href="https://hiltonhawaiianvillage.com/resort-information/">수영장·슬라이드 운영 시간</a></p></div><div id="checklist" hidden><h2>예약 체크리스트</h2><p>예약을 마치면 체크하세요. 완료 표시는 현재 기기의 브라우저에 저장됩니다.</p><div id="tasks" class="cards"></div></div></main><script>
+.reservations{background:#eff6f2}.reservations a{color:#125e59;font-weight:650}.reservations div+div{margin-top:14px}.reservations p{margin-top:4px}.reservations .price{display:inline-block;margin-inline-start:.75rem;color:#114f44;background:#daeae3;border-radius:6px;padding:.1em .55em}.views{display:flex;gap:8px;margin-bottom:18px}.views a{padding:6px 14px}.poolmap{position:relative;height:350px;border-radius:16px;background:linear-gradient(165deg,#edf0df 63%,#f5e9c7 78%,#bce0e1 79%)}.poolmap button{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#17494a;border:1px solid #7caaa1;padding:7px 9px;border-radius:14px;cursor:pointer}.poolmap button[aria-pressed=true]{background:#155951;color:white}.ocean{position:absolute;bottom:3%;right:12%;color:#335f70}.poolinfo{margin-top:12px}.poolinfo p{margin:6px 0}.poolmap{height:clamp(400px,65vw,520px);background:linear-gradient(35deg,#a7dbe1 0 26%,#f2dfb9 26% 31%,#e5eee3 31% 100%)}.poolmap button{z-index:1;white-space:nowrap;font-size:clamp(11px,2vw,14px)}.north{position:absolute;top:4%;left:4%;color:#214942}.tower{position:absolute;transform:translate(-50%,-50%);font-size:clamp(10px,1.6vw,12px);white-space:nowrap;color:#48524f}.tower:before{content:"";display:inline-block;width:12px;height:8px;border:1px solid #87928b;background:#b7c1b9;transform:rotate(24deg);margin-right:3px}.ocean{right:auto;left:5%;bottom:6%}.views{flex-wrap:wrap}.task{border-top:1px solid #d4dfd9;padding:12px 0}.task label{display:flex;align-items:center;gap:8px;cursor:pointer}.task input{width:20px;height:20px;accent-color:#155951}.task input:checked+strong{text-decoration:line-through;color:#526b62}.task p{margin:5px 0}.task a{color:#125e59}dl div{grid-template-columns:7em minmax(0,1fr)}dt{font-weight:650}</style><header><small>2027. 01. 27 — 02. 05</small><h1>Hawaiʻi</h1><p>재이네 · 민영네의 하와이 여행</p></header><main><nav class="views" aria-label="여행 메뉴"><a id="triplink" href="#day-1">일정표</a><a id="poollink" href="#pools">수영장 지도</a><a id="checklink" href="#checklist">예약 체크리스트</a></nav><div id="trip"><nav aria-label="2027년 1월 24일부터 2월 6일까지 날짜 선택"><div class="week" aria-hidden="true"></div><div class="grid"></div></nav><article aria-live="polite"><small>예정 시각 · 별도 표기가 없으면 하와이 현지 기준</small><p id="place"></p><h2></h2><div class="cards"></div></article></div><div id="pools" hidden><h2>힐튼 수영장 지도</h2><p>북쪽이 위인 단지 약도입니다. 작은 회색 건물 표시는 위치를 찾는 기준점입니다. 장소를 누르면 장점과 이용 조건이 열립니다.</p><div class="poolmap"><b class="north">↑ N 북</b><span class="tower" style="left:27%;top:16%">그랜드 와이키키안</span><span class="tower" style="left:32%;top:36%">라군 타워</span><span class="tower" style="left:27%;top:55%">레인보우 타워</span><span class="tower" style="left:61%;top:9%">칼리아 타워</span><span class="tower" style="left:83%;top:34%">그랜드 아일랜더</span><span class="tower" style="left:66%;top:44%">타파 타워</span><span class="tower" style="left:62%;top:69%">알리이 타워</span><button type="button" data-pool="0" aria-pressed="false" style="left:61%;top:16%">칼리아 풀</button><button type="button" data-pool="1" aria-pressed="false" style="left:83%;top:41%">그랜드 아일랜더 풀</button><button type="button" data-pool="2" aria-pressed="false" style="left:72%;top:53%">타파 풀</button><button type="button" data-pool="3" aria-pressed="false" style="left:20%;top:31%">파라다이스 풀</button><button type="button" data-pool="4" aria-pressed="false" style="left:41%;top:68%">슈퍼 풀</button><button type="button" data-pool="5" aria-pressed="false" style="left:65%;top:76%">알리이 풀</button><button type="button" data-pool="6" aria-pressed="false" style="left:12%;top:57%">카하나모쿠 라군</button><span class="ocean">와이키키 해변 · 태평양</span></div><div aria-live="polite"><section class="poolinfo" hidden><h3>칼리아 풀</h3><p>칼리아 타워 4층</p><p><b>장점</b> · 성인끼리 휴식하기 좋은 공간.</p><p><b>고려할 점</b> · 만 18세 이상으로 아이와 함께 이용할 수 없어요.</p></section><section class="poolinfo" hidden><h3>그랜드 아일랜더 풀</h3><p>우리 숙소 3층</p><p><b>장점</b> · 객실에서 바로 내려와 짧게 수영하기 편해요.</p><p><b>고려할 점</b> · 길쭉한 랩풀이라 슬라이드 놀이에는 어울리지 않아요.</p></section><section class="poolinfo" hidden><h3>타파 풀</h3><p>타파·다이아몬드 헤드 타워 사이</p><p><b>장점</b> · 숙소 근처에서 가볍게 물놀이하기 좋아요.</p><p><b>고려할 점</b> · 슬라이드를 타려면 파라다이스 풀로 이동해야 해요.</p></section><section class="poolinfo" hidden><h3>파라다이스 풀</h3><p>라군 타워 옆</p><p><b>장점</b> · 폭포와 슬라이드가 있어 재이네 오전 물놀이에 추천해요.</p><p><b>고려할 점</b> · 숙소에서 단지를 가로질러야 하고 슬라이드 운영 시간은 풀과 달라요.</p></section><section class="poolinfo" hidden><h3>슈퍼 풀</h3><p>레인보우 타워 앞 해변 쪽</p><p><b>장점</b> · 넓은 풀과 옆 어린이 물놀이 공간을 함께 이용하기 좋아요.</p><p><b>고려할 점</b> · 객실에서 해변 쪽까지 걸어야 해요.</p></section><section class="poolinfo" hidden><h3>알리이 풀</h3><p>알리이 타워</p><p><b>장점</b> · 작고 한적하게 쉬도록 마련된 전용 풀.</p><p><b>고려할 점</b> · 알리이 투숙객 전용이라 우리 숙소 투숙객은 이용할 수 없어요.</p></section><section class="poolinfo" hidden><h3>카하나모쿠 라군</h3><p>단지 서쪽 해변</p><p><b>장점</b> · 잔잔한 바닷가에서 모래놀이와 물놀이를 이어가기 좋아요.</p><p><b>고려할 점</b> · 바닷물이 담긴 라군이며 수상 기구 대여에는 별도 비용이 들어요.</p></section></div><p><a href="https://hiltonhawaiianvillage.com/resort-map/">리조트 공식 지도</a> · <a href="https://hiltonhawaiianvillage.com/resort-information/">수영장·슬라이드 운영 시간</a></p></div><div id="checklist" hidden><h2>예약 체크리스트</h2><p>예약을 마치면 체크하세요. 완료 표시는 현재 기기의 브라우저에 저장됩니다.</p><div id="tasks" class="cards"></div></div></main><script>
 const both='두 가족 함께', j='재이네', m='민영네';
 const days=[
- ['오아후','와이키키에 도착하는 날',[[both,'인천에서 호놀룰루로 이동','입국·렌터카 인수와 힐튼 체크인. 포트 드루시 해변에서 일몰을 보고 장보기.']]],
- ['오아후','수영장과 다이아몬드 헤드, 오후에는 진주만',[[j,'힐튼 파라다이스 풀에서 물놀이.',''],[m,'다이아몬드 헤드 트레킹과 방문자센터.',''],[both,'','진주만 방문자센터와 USS 애리조나 기념관 보트 투어.']]],
- ['오아후','터틀 캐니언과 호오말루히아 식물원, 팔리 전망대',[[both,'와이키키에서 바다거북 스노클링.','호오말루히아 야외식물원 산책 후 누우아누 팔리 전망대에서 동쪽 해안 조망.']]],
- ['오아후 · 빅아일랜드','파인애플 기차와 마우나케아의 별',[[j,'돌 플랜테이션 파인애플 기차.','미정'],[m,'호놀룰루에서 힐로로 비행.','렌터카로 장을 보고 힐로 파머스 마켓에서 점심. 레인보우 폭포와 보일링 팟츠를 거쳐 마우나케아 방문자센터에서 일몰·별 관측.']]],
- ['오아후 · 빅아일랜드','쿠알로아 랜치와 화산 국립공원',[[j,'쿠알로아 랜치 방문.','미정'],[m,'킬라우에아 이키 분화구 트레킹과 나후쿠 용암동굴.','체인 오브 크레이터스 로드 해안 드라이브. 킬라우에아 전망대와 방문자센터를 거쳐 힐로로 복귀.']]],
- ['오아후 · 마우이','비숍 뮤지엄과 할레아칼라',[[j,'비숍 뮤지엄 과학체험관에서 하와이 화산 전시 관람.','용암 시연 관람 후 자유시간.'],[m,'힐로에서 카훌루이로 비행 후 아침 식사·렌터카 인수.','월마트에서 장을 보고 할레아칼라로 이동. 레드힐, 방문자센터와 파 카오아오 전망대 관람.']]],
- ['마우이 · 오아후','호놀룰루 공항에서 다시 만나는 날',[[j,'오아후 개별 일정 미정.',null],[m,'케알리아 보드워크 산책과 방문자센터. 주유 후 렌터카 반납.','카훌루이에서 호놀룰루로 비행.'],[both,null,'호놀룰루 공항에서 두 가족이 합류한 뒤 알라모아나 센터에서 쇼핑과 저녁 식사.']]],
- ['오아후','하나우마 베이와 동쪽 해안',[[both,'하나우마 베이에서 스노클링과 해변 휴식.','할로나 블로홀과 마카푸우 전망대를 거쳐 카일루아에서 점심·쇼핑·카페.']]],
- ['오아후','와이켈레 아울렛 쇼핑',[[both,'미정','와이켈레 프리미엄 아울렛에서 쇼핑. 숙소로 돌아와 저녁 식사와 귀국 짐 정리.']]],
- ['오아후 · 인천','귀국 준비와 출국',[[both,'짐 정리·체크아웃 후 렌터카 반납과 출국 준비.','호놀룰루에서 인천행 항공편 탑승.']]]
+ [
+  "오아후",
+  "와이키키 도착과 장보기",
+  [
+   [
+    "두 가족 함께",
+    [
+     [
+      "22:50",
+      "인천 출발 · YP151 (한국 시각)"
+     ],
+     [
+      "12:20경",
+      "입국 수속"
+     ],
+     [
+      "13:30",
+      "렌터카 인수"
+     ],
+     [
+      "14:00",
+      "호텔에 짐 내리고 알라와이 주차"
+     ],
+     [
+      "14:30",
+      "체크인·정리"
+     ],
+     [
+      "15:00",
+      "휴식·장보기"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "오아후",
+  "수영장과 다이아몬드 헤드, 오후 진주만",
+  [
+   [
+    "재이네",
+    [
+     [
+      "09:20경",
+      "파라다이스 풀 물놀이"
+     ]
+    ]
+   ],
+   [
+    "민영네",
+    [
+     [
+      "09:20",
+      "출발"
+     ],
+     [
+      "10:00",
+      "주차·트레킹"
+     ],
+     [
+      "11:40",
+      "방문자센터"
+     ]
+    ]
+   ],
+   [
+    "두 가족 함께",
+    [
+     [
+      "12:30",
+      "점심"
+     ],
+     [
+      "14:20",
+      "진주만 방문자센터"
+     ],
+     [
+      "15:15~16:00",
+      "애리조나 기념관 투어 예정"
+     ],
+     [
+      "17:00",
+      "숙소 휴식, 여유가 있으면 알라모아나"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "오아후",
+  "블루오션 거북이 스노클링",
+  [
+   [
+    "두 가족 함께",
+    [
+     [
+      "10:20",
+      "이동"
+     ],
+     [
+      "10:40",
+      "체크인"
+     ],
+     [
+      "11:00",
+      "블루오션 스노클링 예정"
+     ],
+     [
+      "14:00경",
+      "투어 종료 예상. 이후 미정"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "오아후 · 빅아일랜드",
+  "파인애플 기차와 마우나케아",
+  [
+   [
+    "재이네",
+    [
+     [
+      "09:00경",
+      "파인애플 기차 일정"
+     ],
+     [
+      "10:00 / 10:30",
+      "희망 탑승"
+     ],
+     [
+      "미정",
+      "오후 · 미정"
+     ]
+    ]
+   ],
+   [
+    "민영네",
+    [
+     [
+      "09:00",
+      "공항 체크인"
+     ],
+     [
+      "11:10",
+      "호놀룰루 출발(AS1042)"
+     ],
+     [
+      "12:06",
+      "힐로 도착"
+     ],
+     [
+      "12:30",
+      "렌터카"
+     ],
+     [
+      "13:10",
+      "월마트"
+     ],
+     [
+      "13:40",
+      "파머스 마켓 점심·쇼핑. 여유 시 모쿠파파파"
+     ],
+     [
+      "15:20",
+      "레인보우 폭포"
+     ],
+     [
+      "15:50",
+      "보일링 팟츠"
+     ],
+     [
+      "16:10",
+      "출발"
+     ],
+     [
+      "17:30",
+      "마우나케아 방문자센터"
+     ],
+     [
+      "18:00경",
+      "노을·저녁"
+     ],
+     [
+      "19:00",
+      "별 관측"
+     ],
+     [
+      "21:00",
+      "힐로 숙소"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "오아후 · 빅아일랜드",
+  "쿠알로아 랜치와 화산 국립공원",
+  [
+   [
+    "재이네",
+    [
+     [
+      "09:00경",
+      "쿠알로아 랜치 일정 · 무비 사이트 투어 희망"
+     ],
+     [
+      "미정",
+      "오후 · 미정"
+     ]
+    ]
+   ],
+   [
+    "민영네",
+    [
+     [
+      "08:00",
+      "출발"
+     ],
+     [
+      "08:50",
+      "킬라우에아 이키 전망대"
+     ],
+     [
+      "09:00",
+      "트레일·용암동굴"
+     ],
+     [
+      "11:30",
+      "차에서 점심"
+     ],
+     [
+      "12:00",
+      "체인 오브 크레이터스 로드"
+     ],
+     [
+      "14:50",
+      "킬라우에아 전망대"
+     ],
+     [
+      "15:20",
+      "방문자센터"
+     ],
+     [
+      "16:40경",
+      "숙소·시장"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "오아후 · 마우이",
+  "비숍 뮤지엄과 할레아칼라",
+  [
+   [
+    "재이네",
+    [
+     [
+      "09:30경",
+      "비숍 뮤지엄 화산 전시"
+     ],
+     [
+      "미정",
+      "오후 · 용암 시연 희망 · 정규 회차는 아래 안내 참고."
+     ]
+    ]
+   ],
+   [
+    "민영네",
+    [
+     [
+      "06:30",
+      "힐로 렌터카 반납"
+     ],
+     [
+      "08:29",
+      "출발(AS1019)"
+     ],
+     [
+      "09:11",
+      "마우이 도착(AS1019). 아점"
+     ],
+     [
+      "11:30",
+      "렌터카 인수"
+     ],
+     [
+      "12:00",
+      "월마트"
+     ],
+     [
+      "13:50",
+      "레드힐"
+     ],
+     [
+      "14:10",
+      "천문대 주변"
+     ],
+     [
+      "14:30",
+      "할레아칼라 방문자센터"
+     ],
+     [
+      "15:10",
+      "파 카오아오 전망대"
+     ],
+     [
+      "16:00",
+      "본부 방문자센터"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "마우이 · 오아후",
+  "호놀룰루 공항 합류와 쇼핑",
+  [
+   [
+    "재이네",
+    [
+     [
+      "미정",
+      "오전 · 개별 일정 미정."
+     ]
+    ]
+   ],
+   [
+    "민영네",
+    [
+     [
+      "08:50",
+      "케알리아 산책"
+     ],
+     [
+      "09:50",
+      "방문자센터"
+     ],
+     [
+      "10:30",
+      "주유·코스트코"
+     ],
+     [
+      "11:10",
+      "렌터카 반납"
+     ],
+     [
+      "13:27",
+      "카훌루이 출발"
+     ],
+     [
+      "14:14",
+      "호놀룰루 도착(AS1115)"
+     ]
+    ]
+   ],
+   [
+    "두 가족 함께",
+    [
+     [
+      "도착 후",
+      "공항 합류"
+     ],
+     [
+      "16:10",
+      "알라모아나 쇼핑"
+     ],
+     [
+      "18:30경",
+      "저녁"
+     ],
+     [
+      "19:50",
+      "힐튼 복귀"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "오아후",
+  "팔리 전망대와 호오말루히아 식물원",
+  [
+   [
+    "두 가족 함께",
+    [
+     [
+      "09:00",
+      "출발"
+     ],
+     [
+      "09:40",
+      "누우아누 팔리 전망대"
+     ],
+     [
+      "10:20",
+      "호오말루히아 야외식물원"
+     ],
+     [
+      "12:20",
+      "식물원 출발"
+     ],
+     [
+      "12:40",
+      "점심"
+     ],
+     [
+      "13:40",
+      "이후 미정"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "오아후",
+  "하나우마 베이와 동쪽 해안",
+  [
+   [
+    "두 가족 함께",
+    [
+     [
+      "07:40",
+      "이동·주차"
+     ],
+     [
+      "09:00",
+      "하나우마 베이 교육 영상·스노클링·해변 휴식"
+     ],
+     [
+      "12:10경",
+      "간식 후 해안도로 출발 → 할로나 블로홀"
+     ],
+     [
+      "13:20",
+      "마카푸우 전망대"
+     ],
+     [
+      "14:10",
+      "카일루아 점심·쇼핑·카페"
+     ],
+     [
+      "16:10",
+      "이동"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "오아후 · 인천",
+  "귀국 준비와 출국",
+  [
+   [
+    "두 가족 함께",
+    [
+     [
+      "미정",
+      "오전 · 짐 정리·체크아웃·렌터카 반납 후 공항으로 이동."
+     ],
+     [
+      "14:20",
+      "호놀룰루 2터미널 출발(YP152)"
+     ],
+     [
+      "20:20",
+      "인천 도착 예정(2/6 한국 시각)"
+     ]
+    ]
+   ]
+  ]
+ ]
 ];
 const bookings={
  diamond:['다이아몬드 헤드','1/28 방문 · 30일 전인 12/29부터 성인 3명과 차량 주차 시간대를 선택하세요.','https://gostateparks.hawaii.gov/diamondhead'],
- turtle:['홀로카이 거북이 스노클링','1/29 오전 투어 · 출발 전 원하는 날짜와 오전 회차, 성인 4명과 어린이 1명을 선택하세요.','https://www.sailholokai.com/adventures-cruises/turtle-canyon-snorkel-waikiki/'],
- pearl:['USS 애리조나 기념관','1/28 방문 · 8주 전인 12/3부터 잔여석 확인. 매진 시 1/27 오후 3시 추가 배정분을 확인하세요. Recreation.gov 로그인 후 어린이 포함 5명으로 예약하세요.','https://www.recreation.gov/ticket/233338/ticket/16'],
+ turtle:['블루오션 와이키키 거북이 스노클링 6-in-1','1/29 11:00 희망 · 두 가족 5명. 아이가 탑승일 기준 만 8세 이상이면 성인 5명, 만 3~7세이면 성인 4명·아동 1명으로 선택하세요.','https://blueoceanhi.com/kr/'],
+ pearl:['USS 애리조나 기념관','1/28 15:15 희망 · 8주 전인 12/3부터 잔여석 확인. 매진 시 1/27 오후 3시 추가 배정분을 확인하세요. Recreation.gov 로그인 후 어린이 포함 5명으로 예약하세요.','https://www.recreation.gov/ticket/233338/ticket/16'],
  dole:['돌 플랜테이션 파인애플 기차','1/30(토) 오전 10:00 또는 10:30 예약 희망 · 공식 홈페이지에서 SHAKA PASS 확인. 1월 30일 예약 개시일은 공식 안내에서 확인되지 않음. 출발 5~10분 전 1번 플랫폼 우선 탑승 줄로 이동.','https://www.doleplantation.com/'],
  ranch:['쿠알로아 랜치','1/31 방문 · 추천 상품 Movie Sites & Ranch Tour(90분). 오전 회차와 성인 2명·어린이 1명을 선택하세요. 사전 예약 권장.','https://booking.kualoa.com/en/movie-site-ranch-tour'],
- bay:['하나우마 베이','2/3 방문 · 2/1 오전 7시에 예약 오픈. 입장 시간과 성인 4명·어린이 1명을 선택하고 결제하세요.','https://pros.hnl.info/hanauma-bay']
+ bay:['하나우마 베이','2/4 방문 · 2/2 오전 7시에 예약 오픈. 입장 시간과 성인 4명·어린이 1명을 선택하고 결제하세요.','https://pros.hnl.info/hanauma-bay']
 };
-const prices={"diamond":["민영네 $25","성인 $5 · 4세 이상 어린이 $5 · 3세 이하 무료","성인 3명 입장 $15 + 차량 1대 주차 $10, 결제 수수료 별도"],"turtle":["두 가족 $425부터","2027년 성인·4세 이상 어린이 각 $85 · 0~3세 무료","성인 4명 + 어린이 1명 · 도보 이동 기준 주차 $0. 차량 이용 시 제휴 주차 4시간 $15. 온라인 예약 수수료 6% 별도"],"pearl":["두 가족 $12","성인·어린이 입장 무료 · 보트 사전예약 수수료 1인 $1","5명 예약 $5 + 차량 1대 주차 $7/일"],"dole":["재이네 세금 포함 약 $76.28","우선 탑승권 · 성인(13세 이상) $25 · 어린이(4~12세) $22.85 · 3세 이하 무료","성인 2명 + 어린이 1명 $72.85 · 하와이 세금 4.712% 별도 · 농장 입장과 주차 무료"],"ranch":["재이네 약 $167.38","무비 사이트 투어 · 성인 $59.95 · 어린이(3~12세) $39.95","성인 2명 + 어린이 1명 $159.85 + 세금 4.712% · 현장 주차 무료."],"bay":["두 가족 약 $105.35","비거주자 13세 이상 $25 · 12세 이하 무료","성인 4명 $100 + 온라인 수수료 $2.35 + 차량 1대 주차 $3 · 장비 대여 별도"]};
-const bookingDays={2:['diamond','pearl'],3:['turtle'],4:['dole'],5:['ranch'],8:['bay']};
+const prices={"diamond":["민영네 $25","성인 $5 · 4세 이상 어린이 $5 · 3세 이하 무료","성인 3명 입장 $15 + 차량 1대 주차 $10, 결제 수수료 별도"],"turtle":["성인 표시가 약 134,169원/인","만 8세부터 성인 요금 · 만 3~7세 아동 요금은 예매 화면 확인 · 만 2세 이하 무료","원화는 참고용이며 실제 결제는 미국 달러. 와이키키 픽업·장비 포함."],"pearl":["두 가족 $12","성인·어린이 입장 무료 · 보트 사전예약 수수료 1인 $1","5명 예약 $5 + 차량 1대 주차 $7/일"],"dole":["재이네 세금 포함 약 $76.28","우선 탑승권 · 성인(13세 이상) $25 · 어린이(4~12세) $22.85 · 3세 이하 무료","성인 2명 + 어린이 1명 $72.85 · 하와이 세금 4.712% 별도 · 농장 입장과 주차 무료"],"ranch":["재이네 약 $167.38","무비 사이트 투어 · 성인 $59.95 · 어린이(3~12세) $39.95","성인 2명 + 어린이 1명 $159.85 + 세금 4.712% · 현장 주차 무료."],"bay":["두 가족 약 $105.35","비거주자 13세 이상 $25 · 12세 이하 무료","성인 4명 $100 + 온라인 수수료 $2.35 + 차량 1대 주차 $3 · 장비 대여 별도"]};
+const bookingDays={2:['diamond','pearl'],3:['turtle'],4:['dole'],5:['ranch'],9:['bay']};
 const visitNotes={
  1:[['두 가족 · 호놀룰루 공항 Hertz','국제선 도착 후 렌터카 셔틀 표지판을 따라 지정 승차장으로 이동하세요. 렌터카 센터 2층에서 차량을 인수합니다.','https://airports.hawaii.gov/hnl/getting-to-from/ground-transportation/car-rentals/']],
  2:[['민영네 · 다이아몬드 헤드 주차','예약 시작 후 30분 이내 입차, 예약 종료까지 출차입니다. 예를 들어 10~12시 예약이면 10시 30분까지 도착하세요.','https://gostateparks.hawaii.gov/diamondhead/about'],
     ['두 가족 · 진주만 보트 체크인','예약 1시간 전 공원 도착을 권장합니다. 출항 10분 전까지 확인 데스크에 이메일로 받은 QR코드를 제시하세요.','https://www.nps.gov/perl/uss-arizona-memorial-programs.htm']],
- 3:[['두 가족 · 홀로카이 체크인','오전 스노클링은 출항 30분 전 체크인입니다. 아래 공식 안내에서 접수 위치를 확인하세요.','https://www.sailholokai.com/check-in/']],
+ 3:[['두 가족 · 블루오션 집합','와이키키 무료 픽업은 예약 후 안내되는 시각·장소를 확인하세요. 직접 이동 시 투어 시작 15분 전까지 Kewalo Basin, 1125 Ala Moana Blvd, Pier D #112로 오세요.','https://blueoceanhi.com/kr/']],
  4:[['민영네 · 힐로 폭포 두 곳','레인보우 폭포와 보일링 팟츠는 같은 입장·주차권을 씁니다. 비거주 성인 2명 $10 + 차량 1대 $10 = 총 $20. 신용카드를 준비하세요.','https://dlnr.hawaii.gov/dsp/parks/hawaii/wailuku-river-state-park/'],
     ['민영네 · 마우나케아 방문자센터','방문자센터에서 개별 별 관측은 예약 없이 가능하며 입장·주차가 무료입니다. 출발 전에 날씨와 관측 여건을 확인하세요.','https://hilo.hawaii.edu/maunakea/visitor-information/stargazing']],
  5:[['민영네 · 하와이 화산 국립공원','일반 승용차 1대 $30. 입구에서는 카드로 결제하세요.','https://www.nps.gov/havo/planyourvisit/fees.htm'],
     ['민영네 · 트레일과 도로 개방 확인','힐로 출발 전 킬라우에아 이키, 나후쿠 용암동굴, 체인 오브 크레이터스 로드의 당일 통제 공지를 확인하세요.','https://www.nps.gov/havo/planyourvisit/conditions.htm']],
  6:[['민영네 · 할레아칼라 정상 지구','오후 방문은 일출 예약이 필요 없습니다. 차량 입장료 $30. 오전 3~7시 입장 차량에만 별도 일출 예약이 필요합니다.','https://www.nps.gov/hale/planyourvisit/fees.htm']],
  7:[['민영네 · 케알리아 방문자센터','화요일 방문자센터 운영 안내는 09:00~15:00입니다. 이른 아침에는 해안 보드워크부터 산책하고 비행 시간에 맞춰 이동하세요.','https://www.fws.gov/locations/kealia-pond-national-wildlife-refuge']],
- 8:[['두 가족 · 하나우마 베이 입장과 주차','무료 입장인 어린이도 예약 인원에 포함하세요. 비거주자 주차비는 차량당 $3이며 현금만 받습니다.','https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/']],
- 9:[['두 가족 · 와이켈레 쇼핑','방문할 매장은 공식 입점 목록에서 확인하세요. 내비게이션에는 Waikele Premium Outlets를 입력하세요.','https://www.simon.com/brands/center/waikele']],
+ 9:[['두 가족 · 하나우마 베이 입장과 주차','무료 입장인 어린이도 예약 인원에 포함하세요. 비거주자 주차비는 차량당 $3이며 현금만 받습니다.','https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/']],
  10:[['두 가족 · 렌터카 반납','호놀룰루 공항은 렌터카 반납 시 공항 도착 계획에 최소 30분을 추가하도록 안내합니다.','https://airports.hawaii.gov/hnl/flights/ticketing-check-in/'],
      ['두 가족 · 에어프레미아 출국 수속','일반 안내 기준 카운터 마감은 출발 1시간 전입니다. 탑승권과 수하물 접수를 여유 있게 마치도록 항공권의 호놀룰루 수속 시간을 확인하세요.','https://www.airpremia.com/a/en/support/checkin/info']]
 };
@@ -69,7 +531,7 @@ for(const owner of ['다영','민영']){
    row.className='task';
    const label=element('label'),check=element('input');
    check.type='checkbox';
-   const storageKey='hawaii-2027:reserved:'+id;
+   const storageKey='hawaii-2027:reserved:'+(id==='turtle'?'blueocean':id);
    try{check.checked=localStorage.getItem(storageKey)==='yes'}catch{}
    check.addEventListener('change',()=>{try{localStorage.setItem(storageKey,check.checked?'yes':'no')}catch{}});
    label.append(check,element('strong',date.month+'/'+date.date+' · '+name));
@@ -98,15 +560,20 @@ function show(){
  document.querySelector('#place').textContent=d.month+'월 '+d.date+'일 '+weekdays[i%7]+'요일'+(entry?' · '+d.day+'일차 · '+entry[0]:'');
  document.querySelector('h2').textContent=entry?entry[1]:'등록된 여행 일정이 없어요';
  const cards=document.querySelector('.cards');cards.replaceChildren();if(!entry)return;
- for(const [group,am,pm] of entry[2]){
+ for(const [group,events] of entry[2]){
   const section=element('section');if(group===both)section.className='shared';section.append(element('h3',group));
-  const list=element('dl');for(const [period,activity] of [['오전',am],['오후',pm]]){if(!activity)continue;const row=element('div');row.append(element('dt',period),element('dd',activity));list.append(row)}
+  const list=element('dl');
+  for(const [time,activity] of events){
+   const row=element('div');
+   row.append(element('dt',time),element('dd',activity));
+   list.append(row);
+  }
   section.append(list);cards.append(section)
  }
- if(d.day===3){
+ if(d.day===8){
   const box=element('section');
   box.className='shared reservations';
-  box.append(element('h3','오후 방문 안내 · 두 가족 함께'));
+  box.append(element('h3','오전 방문 안내 · 두 가족 함께'));
   const stops=[
    ['누우아누 팔리 전망대','https://dlnr.hawaii.gov/dsp/parks/oahu/nuuanu-pali-state-wayside/','성인·어린이 입장 무료 · 비거주자 차량 1대당 주차 $7 · 예약 불필요.'],
    ['호오말루히아 야외식물원','https://www.honolulu.gov/dpr/honolulu-botanical-gardens/hoomaluhia-botanical-garden/','마지막 차량 입장 15:30 · 16:00 폐원. 성인·어린이 입장 무료 · 일반 가족 관람은 예약 불필요.']
