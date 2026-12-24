@@ -33,6 +33,9 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: `${post.title} | Gabriel's Blog`,
     description: post.summary,
+    alternates: {
+      canonical: `https://gabriel-yang.my/posts/${slug}`,
+    },
     openGraph: {
       title: `${post.title} | Gabriel's Blog`,
       description: post.summary,
