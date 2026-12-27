@@ -19,7 +19,7 @@ export function ImageInEntry({
   imageClassName = "",
   captionClassName = "",
   height,
-  aspectRatio = "4 / 3",
+  aspectRatio = "8 / 5",
   onImageClick,
 }: ImageInEntryProps) {
   const srcArr = Array.isArray(src) ? src : [src];
