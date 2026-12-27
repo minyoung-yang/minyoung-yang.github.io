@@ -5,7 +5,7 @@ export const postMeta: PostMeta = {
   title: "3-8. Canyonlands를 나서다가, 표지판을 보고 우회전했다",
   slug: "canyonlands-national-park",
   summary:
-    "Canyonlands 국립공원과 계획하지 않았던Dead Horse Point 주립공원을 방문했다.",
+    "Canyonlands 국립공원과 계획하지 않았던 Dead Horse Point 주립공원을 방문했다.",
   subCategoryId: "4",
   author: "양가브리엘",
   publishDate: "2026-12-18 12:38:00",
