@@ -1,4 +1,10 @@
 "use client";
+
+import imageDimensions from "@/data/image-dimensions.json";
+
+const dimensionsBySource: Readonly<Record<string, readonly number[]>> =
+  imageDimensions;
+
 export type ImageInEntryProps = {
   src: string | string[];
   alt: string | string[];
@@ -19,38 +25,61 @@ export function ImageInEntry({
   imageClassName = "",
   captionClassName = "",
   height,
-  aspectRatio = "8 / 5",
+  aspectRatio,
   onImageClick,
 }: ImageInEntryProps) {
   const srcArr = Array.isArray(src) ? src : [src];
   const altArr = Array.isArray(alt) ? alt : [alt];
+  const images = srcArr.map((imgSrc) => {
+    const dimensions = dimensionsBySource[imgSrc];
+    const [width, originalHeight] = Array.isArray(dimensions) ? dimensions : [];
+    const [ratioWidth, ratioHeight] =
+      width && originalHeight ? [width, originalHeight] : [8, 5];
+    return { imgSrc, width, originalHeight, ratioWidth, ratioHeight };
+  });
+  const minRatio = Math.min(
+    1,
+    ...images.map(({ ratioWidth, ratioHeight }) => ratioWidth / ratioHeight),
+  );
+
   return (
     <figure className={`flex flex-col space-y-2 ${className}`}>
-      <div className={`flex gap-4 w-full justify-center`}>
-        {srcArr.map((imgSrc, idx) => (
-          <div
-            key={imgSrc + idx}
-            className={`overflow-hidden flex rounded-lg bg-gray-100 ${
-              height ? "max-w-full" : "flex-1 min-w-0"
-            }`}
-            // 로드 전에도 크기가 정해지도록 비율 고정 (layout shift 방지)
-            style={{
-              aspectRatio,
-              height: height ? `${height}px` : undefined,
-            }}
-          >
-            <img
-              src={imgSrc}
-              alt={altArr[idx] || ""}
-              loading="lazy"
-              decoding="async"
-              className={`w-full h-full object-cover transition-transform duration-300 hover:scale-105 ${imageClassName} cursor-pointer`}
-              onClick={() => {
-                onImageClick?.(imgSrc);
-              }}
-            />
-          </div>
-        ))}
+      <div className="flex w-full items-stretch justify-center gap-4">
+        {images.map(
+          ({ imgSrc, width, originalHeight, ratioWidth, ratioHeight }, idx) => {
+            const ratio = aspectRatio ?? `${ratioWidth} / ${ratioHeight}`;
+            return (
+              <div
+                key={imgSrc + idx}
+                className={`relative min-w-0 overflow-hidden rounded-lg bg-gray-100 ${
+                  height ? "max-w-full" : "flex-1"
+                }`}
+                style={{
+                  aspectRatio: ratio,
+                  // 비율에 맞춰 너비를 나누면 각 이미지의 높이가 같아집니다.
+                  flexGrow:
+                    !height && !aspectRatio
+                      ? ratioWidth / ratioHeight / minRatio
+                      : undefined,
+                  width: height ? `calc(${height}px * (${ratio}))` : undefined,
+                }}
+              >
+                <img
+                  src={imgSrc}
+                  alt={altArr[idx] || ""}
+                  width={width}
+                  height={originalHeight}
+                  loading="lazy"
+                  decoding="async"
+                  className={`absolute inset-0 w-full h-full object-cover transition-transform duration-300 hover:scale-105 ${imageClassName} cursor-pointer`}
+                  onClick={() => {
+                    onImageClick?.(imgSrc);
+                  }}
+                />
+              </div>
+            );
+          },
+        )}
       </div>
       {caption.length > 0 && (
         <figcaption
