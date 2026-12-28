@@ -1,6 +1,7 @@
 "use client";
 
 import { ImageInEntry } from "@/components/entry-detail/image-in-entry";
+import { YoutubeVideo } from "@/components/entry-detail/youtube-video";
 
 export const content = (
   <>
@@ -249,7 +250,16 @@ export const content = (
       않는 호텔이었다. 그런 호텔을 가기 위해서는 Kanab까지 약 20마일을 더
       이동해야 했다. 다음날 다시 돌아와야하는 20마일인 것이다. 그래서 아침
       식사를 포기하고, 다음 날 Zion 국립공원에 방문하기에 최적의 장소인 Mount
-      Carmel Junction에 숙소를 잡았다.
+      Carmel Junction에 숙소를 잡았다. 숙소에 도착하니 비가 미친 듯이 오기
+      시작했다. 최고의 날씨 운이었다.
     </p>
+    <YoutubeVideo
+      videoId="f6VhZW8NGEc"
+      caption="체크인 하러 가는 길, 비가 미친 듯이 오기 시작했다."
+    />
+    <YoutubeVideo
+      videoId="VBjHk6QkSH0"
+      caption="다음 날의 일정이 걱정될 폭우"
+    />
   </>
 );
